@@ -3,17 +3,6 @@
     })();
 
 
-    
-
-
-
-
-
-
-
-
-
-
 
 
 const X_CLASS = "x";
@@ -300,7 +289,11 @@ async function getCpuChoice() {
   const emptyCount = emptyCells.length;
 
   // Dynamically choose a short delay (faster overall)
-  const baseDelay = emptyCount > 4 ? 600 : 320;
+  
+  // const baseDelay = emptyCount > 4 ? 600 : 320;
+   const baseDelay = Math.round(emptyCount > 4 ? ANIM_DURATION * 1.2 : ANIM_DURATION * 0.6);
+  console.log(`CPU thinking delay: ${baseDelay}ms`);
+
 
   // If only a few moves left and it's a forced draw, auto-complete the remainder with an animated fill
   if (!isVsPlayer && emptyCount <= 4) {
